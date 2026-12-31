@@ -3,7 +3,7 @@
 ## Stack & Constraints
 - **Vanilla HTML5 and CSS only.** No frameworks, preprocessors, bundlers, or build steps.
 - **Zero external dependencies.** No Google Fonts, CDN scripts, or third-party CSS libraries. Use clean system font stacks.
-- **Minimal JavaScript.** Only add vanilla JS if strictly needed (e.g., a light/dark theme toggle); the site must work cleanly with JS disabled.
+- **JavaScript for enhancements only.** Vanilla JS is fine for enhancements (e.g., a theme switcher or interactive demos), but all content must stay readable with JS disabled.
 - **Relative paths only** (e.g., `./style.css`, `./work.html`, `./assets/...`) so the site works identically on `cdebuys.github.io`, a custom domain, or `python3 -m http.server`.
 
 ## Site Structure

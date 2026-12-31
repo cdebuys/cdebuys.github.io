@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide (temporary)</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Temporary styles for this page only; deleted with styleguide.html in Phase 5. -->
+  <style>
+    .swatch-panels { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+    .swatch-panel { background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); }
+    .swatch-panel h3 { font-size: var(--text-base); }
+    .swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+    .swatches li { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+    .chip { width: 2rem; height: 2rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); flex: none; }
+
+    /* Viewer: CSS-only palette and mode switcher (uses :has and light-dark()). */
+    .palette-picker { position: sticky; top: 0; z-index: 1; display: grid; gap: var(--space-2); margin: 0; padding: var(--space-2) var(--space-4); border: 0; border-bottom: 1px solid var(--color-border); background: var(--color-surface); font-size: var(--text-sm); }
+    .palette-picker div { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; }
+    .palette-picker strong { min-width: 4.5rem; }
+    .palette-picker label { display: inline-flex; gap: var(--space-1); align-items: center; cursor: pointer; }
+    html:has(#mode-light:checked) { color-scheme: light; }
+    html:has(#mode-dark:checked) { color-scheme: dark; }
+    html:has(#pal-a:checked), html:has(#pal-a:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#ffffff, #0f1115); --color-surface: light-dark(#f6f7f9, #171a20); --color-border: light-dark(#e2e5ea, #2a2f38); --color-text: light-dark(#15181d, #e8eaed); --color-muted: light-dark(#59616d, #9aa3af); --color-accent: light-dark(#047857, #34d399); --color-accent-hover: light-dark(#065f46, #6ee7b7); --color-accent-soft: light-dark(#e3f5ee, #0f2e24); --color-code-bg: light-dark(#eef0f3, #1e222a); --color-focus: var(--color-accent); }
+    html:has(#pal-b:checked), html:has(#pal-b:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#ffffff, #0f1115); --color-surface: light-dark(#f6f7f9, #171a20); --color-border: light-dark(#e2e5ea, #2a2f38); --color-text: light-dark(#15181d, #e8eaed); --color-muted: light-dark(#59616d, #9aa3af); --color-accent: light-dark(#0b5cad, #6cb0f5); --color-accent-hover: light-dark(#084a8c, #9ccbfa); --color-accent-soft: light-dark(#e7f0fa, #142536); --color-code-bg: light-dark(#eef0f3, #1e222a); --color-focus: var(--color-accent); }
+    html:has(#pal-c:checked), html:has(#pal-c:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#fafaf9, #141311); --color-surface: light-dark(#f2f1ee, #1d1c19); --color-border: light-dark(#e3e0da, #312e2a); --color-text: light-dark(#1c1a17, #ebe8e3); --color-muted: light-dark(#5f5a52, #a39e95); --color-accent: light-dark(#0f6e66, #4fc2b5); --color-accent-hover: light-dark(#0b5751, #7dd6cb); --color-accent-soft: light-dark(#e3f2ef, #13302c); --color-code-bg: light-dark(#ecebe7, #24221f); --color-focus: var(--color-accent); }
+    html:has(#pal-d:checked), html:has(#pal-d:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#fbfaf7, #121410); --color-surface: light-dark(#f3f1ea, #1b1e18); --color-border: light-dark(#e2ded3, #2e3329); --color-text: light-dark(#1a1c17, #e7eae1); --color-muted: light-dark(#5a5d52, #a0a697); --color-accent: light-dark(#2f6b2f, #7fc77a); --color-accent-hover: light-dark(#24552a, #a3d99f); --color-accent-soft: light-dark(#e6f0e2, #1c2e1b); --color-code-bg: light-dark(#edebe4, #23271f); --color-focus: var(--color-accent); }
+    html:has(#pal-e:checked), html:has(#pal-e:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#f8faf8, #111613); --color-surface: light-dark(#eff3ef, #19201b); --color-border: light-dark(#dde4dd, #2b352e); --color-text: light-dark(#18201b, #e4ebe6); --color-muted: light-dark(#56635a, #9aa89f); --color-accent: light-dark(#3d6b52, #8cc7a5); --color-accent-hover: light-dark(#2f5541, #b0dbc2); --color-accent-soft: light-dark(#e4efe8, #1a2e23); --color-code-bg: light-dark(#e9eee9, #212a24); --color-focus: var(--color-accent); }
+    html:has(#pal-f:checked), html:has(#pal-f:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#ffffff, #0b1220); --color-surface: light-dark(#f4f7fa, #121b2c); --color-border: light-dark(#dde5ee, #24324a); --color-text: light-dark(#0f1b2d, #e3eaf3); --color-muted: light-dark(#4f5f75, #94a3b8); --color-accent: light-dark(#0a6c8f, #5cc8e6); --color-accent-hover: light-dark(#075673, #8ad8ee); --color-accent-soft: light-dark(#e2f2f8, #0f2b3a); --color-code-bg: light-dark(#ecf1f6, #1a2436); --color-focus: var(--color-accent); }
+    html:has(#pal-g:checked), html:has(#pal-g:checked) :is(.theme-light, .theme-dark) { --color-bg: light-dark(#ffffff, #111111); --color-surface: light-dark(#f6f6f5, #1a1a1a); --color-border: light-dark(#e4e4e2, #2e2e2e); --color-text: light-dark(#171717, #ececec); --color-muted: light-dark(#5c5c5c, #a0a0a0); --color-accent: light-dark(#b4470c, #f59e5b); --color-accent-hover: light-dark(#933a0a, #f8bb8a); --color-accent-soft: light-dark(#fbeee5, #3a2414); --color-code-bg: light-dark(#efefee, #222222); --color-focus: var(--color-accent); }
+
+    /* Style flavors. Balanced is the default from style.css. */
+    html:has(#style-compact:checked) {
+      --text-lg: 1.0625rem; --text-h3: 1.2rem; --text-h2: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); --text-h1: clamp(1.7rem, 1.4rem + 1.4vw, 2.2rem);
+      --leading-body: 1.55; --space-6: 1.25rem; --space-8: 1.5rem; --space-12: 2.25rem; --space-16: 3rem; --max-width: 68rem; --radius-md: 6px;
+    }
+    html:has(#style-compact:checked) .card { padding: var(--space-4); }
+    html:has(#style-airy:checked) {
+      --text-base: 1.0625rem; --text-lg: 1.25rem; --text-h3: 1.375rem; --text-h2: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); --text-h1: clamp(2.5rem, 1.9rem + 2.6vw, 3.5rem);
+      --leading-body: 1.75; --space-6: 2rem; --space-8: 2.5rem; --space-12: 4.5rem; --space-16: 6rem; --max-width: 56rem; --max-width-prose: 38rem; --radius-md: 12px;
+    }
+    html:has(#style-airy:checked) .card { border-color: transparent; }
+    html:has(#style-technical:checked) { --font-heading: var(--font-mono); --radius-sm: 2px; --radius-md: 2px; --radius-pill: 2px; }
+    html:has(#style-technical:checked) :is(h1, h2, h3) { font-weight: 600; letter-spacing: -0.02em; }
+    html:has(#style-technical:checked) :is(.meta, .tag) { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <fieldset class="palette-picker">
+    <legend class="skip-link">Viewer</legend>
+    <div><strong>Palette</strong>
+      <label><input type="radio" name="palette" id="pal-a" checked> A. Slate + emerald (default)</label>
+      <label><input type="radio" name="palette" id="pal-b"> B. Slate + blue</label>
+      <label><input type="radio" name="palette" id="pal-c"> C. Stone + teal</label>
+      <label><input type="radio" name="palette" id="pal-d"> D. Stone + forest</label>
+      <label><input type="radio" name="palette" id="pal-e"> E. Mist + sage</label>
+      <label><input type="radio" name="palette" id="pal-f"> F. Navy + cyan</label>
+      <label><input type="radio" name="palette" id="pal-g"> G. Graphite + orange</label>
+    </div>
+    <div><strong>Style</strong>
+      <label><input type="radio" name="style" id="style-balanced" checked> Balanced (default)</label>
+      <label><input type="radio" name="style" id="style-compact"> Compact</label>
+      <label><input type="radio" name="style" id="style-airy"> Airy</label>
+      <label><input type="radio" name="style" id="style-technical"> Technical</label>
+    </div>
+    <div><strong>Mode</strong>
+      <label><input type="radio" name="mode" id="mode-auto" checked> Auto (system)</label>
+      <label><input type="radio" name="mode" id="mode-light"> Light</label>
+      <label><input type="radio" name="mode" id="mode-dark"> Dark</label>
+    </div>
+  </fieldset>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="./index.html">[Placeholder: Site name]</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./work.html" aria-current="page">Work</a></li>
+          <li><a href="./about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Style guide</h1>
+    <p class="lead">Temporary Phase 3 page. Every piece of text here is placeholder copy, not real content.</p>
+
+    <section aria-labelledby="hero">
+      <h2 id="hero">Home intro block</h2>
+      <div class="hero">
+        <p class="meta">[Placeholder: Role · Location]</p>
+        <h1>[Placeholder: Your name]</h1>
+        <p class="lead">[Placeholder: One sentence about what you build and why.]</p>
+        <div class="button-row">
+          <a class="button" href="#hero">[Placeholder: Primary action]</a>
+          <a class="button button--secondary" href="#hero">[Placeholder: Secondary action]</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="buttons">
+      <h2 id="buttons">Buttons</h2>
+      <div class="button-row">
+        <a class="button" href="#buttons">Primary</a>
+        <a class="button button--secondary" href="#buttons">Secondary</a>
+        <a href="#buttons">Plain link →</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="type">
+      <h2 id="type">Typography</h2>
+      <h1>Heading 1: placeholder</h1>
+      <h2 style="margin-top:0">Heading 2: placeholder</h2>
+      <h3>Heading 3: placeholder</h3>
+      <p>Body copy placeholder. This paragraph shows the default reading size and line height for long-form text, with an <a href="#type">inline link</a> and a bit of <code>inline_code()</code> mixed in.</p>
+      <p class="lead">Lead paragraph placeholder for page intros.</p>
+      <p class="muted">Muted text placeholder for secondary information.</p>
+      <p class="meta">Meta text placeholder · Date · Category</p>
+    </section>
+
+    <section aria-labelledby="colors">
+      <h2 id="colors">Colors</h2>
+      <p class="muted">Both panels read from the same CSS variables, scoped to light and dark.</p>
+      <div class="swatch-panels">
+        <div class="swatch-panel theme-light">
+          <h3>Light</h3>
+          <ul class="swatches">
+            <li><span class="chip" style="background:var(--color-bg)"></span>--color-bg</li>
+            <li><span class="chip" style="background:var(--color-surface)"></span>--color-surface</li>
+            <li><span class="chip" style="background:var(--color-border)"></span>--color-border</li>
+            <li><span class="chip" style="background:var(--color-text)"></span>--color-text</li>
+            <li><span class="chip" style="background:var(--color-muted)"></span>--color-muted</li>
+            <li><span class="chip" style="background:var(--color-accent)"></span>--color-accent</li>
+            <li><span class="chip" style="background:var(--color-accent-soft)"></span>--color-accent-soft</li>
+            <li><span class="chip" style="background:var(--color-code-bg)"></span>--color-code-bg</li>
+          </ul>
+        </div>
+        <div class="swatch-panel theme-dark">
+          <h3>Dark</h3>
+          <ul class="swatches">
+            <li><span class="chip" style="background:var(--color-bg)"></span>--color-bg</li>
+            <li><span class="chip" style="background:var(--color-surface)"></span>--color-surface</li>
+            <li><span class="chip" style="background:var(--color-border)"></span>--color-border</li>
+            <li><span class="chip" style="background:var(--color-text)"></span>--color-text</li>
+            <li><span class="chip" style="background:var(--color-muted)"></span>--color-muted</li>
+            <li><span class="chip" style="background:var(--color-accent)"></span>--color-accent</li>
+            <li><span class="chip" style="background:var(--color-accent-soft)"></span>--color-accent-soft</li>
+            <li><span class="chip" style="background:var(--color-code-bg)"></span>--color-code-bg</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tags">
+      <h2 id="tags">Tags</h2>
+      <ul class="tags">
+        <li><span class="tag">Placeholder tag</span></li>
+        <li><span class="tag">Tag two</span></li>
+        <li><span class="tag tag--accent">Accent tag</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cards">
+      <h2 id="cards">Card grid</h2>
+      <ul class="card-grid">
+        <li>
+          <article class="card">
+            <div class="card-media"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 9%27%3E%3Cpath d=%27M0 9 5 4l3 3 3-2 5 4z%27 fill=%27%23888%27 opacity=%27.35%27/%3E%3C/svg%3E" alt="[Placeholder image]"></div>
+            <p class="meta">[Placeholder: Year · Type]</p>
+            <h3><a href="#cards">[Placeholder: Project title]</a></h3>
+            <p>Placeholder one-line description of the project.</p>
+            <ul class="tags"><li><span class="tag">Tag</span></li><li><span class="tag">Tag</span></li></ul>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <p class="meta">[Placeholder: Year · Type]</p>
+            <h3><a href="#cards">[Placeholder: Project title]</a></h3>
+            <p>Placeholder description that runs a little longer to show how cards of uneven length line up in the grid.</p>
+            <ul class="tags"><li><span class="tag">Tag</span></li></ul>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <p class="meta">[Placeholder: Year · Type]</p>
+            <h3><a href="#cards">[Placeholder: Project title]</a></h3>
+            <p>Placeholder short description.</p>
+            <ul class="tags"><li><span class="tag tag--accent">Featured</span></li><li><span class="tag">Tag</span></li></ul>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="prose">
+      <h2 id="prose">Long-form writing</h2>
+      <div class="prose">
+        <p>Placeholder paragraph for a write-up or case study. It is capped to a comfortable line length.</p>
+        <ul>
+          <li>Placeholder bullet one</li>
+          <li>Placeholder bullet two, a little longer so it wraps on narrow screens</li>
+        </ul>
+        <ol>
+          <li>Placeholder step one</li>
+          <li>Placeholder step two</li>
+        </ol>
+        <blockquote><p>Placeholder pull quote or callout.</p></blockquote>
+        <pre><code>// Placeholder code block
+def placeholder(x):
+    return x  # long lines scroll sideways instead of breaking the layout ------------------------</code></pre>
+        <figure>
+          <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 9%27%3E%3Crect width=%2716%27 height=%279%27 fill=%27%23888%27 opacity=%27.15%27/%3E%3Cpath d=%27M0 9 5 4l3 3 3-2 5 4z%27 fill=%27%23888%27 opacity=%27.35%27/%3E%3C/svg%3E" alt="[Placeholder figure image]" width="1600" height="900">
+          <figcaption>[Placeholder: Figure caption]</figcaption>
+        </figure>
+      </div>
+      <hr>
+    </section>
+
+    <section aria-labelledby="timeline">
+      <h2 id="timeline">Timeline / list</h2>
+      <ol class="timeline">
+        <li>
+          <p class="meta">[Placeholder: Dates]</p>
+          <h3>[Placeholder: Role or article title]</h3>
+          <p>[Placeholder: Organization or publication]</p>
+          <p>Placeholder one-line summary.</p>
+        </li>
+        <li>
+          <p class="meta">[Placeholder: Dates]</p>
+          <h3><a href="#timeline">[Placeholder: Linked writing title]</a></h3>
+          <p>[Placeholder: Publication]</p>
+          <p>Placeholder one-line summary.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© [Placeholder: Name]</p>
+      <ul>
+        <li><a href="#main">[Placeholder: Link 1]</a></li>
+        <li><a href="#main">[Placeholder: Link 2]</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
